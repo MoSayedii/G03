@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ببساطة | اختبار الجدارات السلوكية للمعلمين - النسخة الثانية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF8F1;
+  --paper-line:#E6E0CE;
+  --card:#FFFFFF;
+  --ink:#1D2B28;
+  --ink-soft:#5B6B65;
+  --accent:#1F6F5C;
+  --accent-soft:#E4F0EC;
+  --margin:#C1443A;
+  --gold:#C99A3B;
+  --good:#1F6F5C;
+  --bad:#C1443A;
+  --blue:#2E6FB0;
+  --blue-soft:#E5F0FA;
+  --shadow: 0 10px 30px rgba(29,43,40,.08);
+  --radius: 18px;
+}
+[data-theme="dark"]{
+  --paper:#0E1613;
+  --paper-line:#20302A;
+  --card:#16211D;
+  --ink:#ECE7DA;
+  --ink-soft:#96A39C;
+  --accent:#3FBE9E;
+  --accent-soft:#173029;
+  --margin:#E06A5E;
+  --gold:#D9AE5C;
+  --good:#3FBE9E;
+  --bad:#E06A5E;
+  --blue:#5FA6E6;
+  --blue-soft:#132534;
+  --shadow: 0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Tajawal',sans-serif;
+  min-height:100vh;
+  transition:background .35s ease,color .35s ease;
+  background-image:linear-gradient(var(--paper-line) 1px, transparent 1px);
+  background-size:100% 42px;
+}
+h1,h2,h3,.display{font-family:'Cairo',sans-serif;}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 100px;}
+
+/* ===== Header ===== */
+header.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:14px;}
+.stamp{
+  width:78px;height:78px;border-radius:50%;border:3px dashed var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cairo',sans-serif;font-weight:900;font-size:16px;
+  color:var(--accent);flex:none;transform:rotate(-6deg);background:var(--accent-soft);
+}
+.brand-text .name{font-family:'Cairo',sans-serif;font-weight:900;font-size:24px;line-height:1.1;}
+.brand-text .by{font-size:12px;color:var(--ink-soft);margin-top:4px;line-height:1.6;}
+.icon-btn{
+  width:44px;height:44px;border-radius:50%;border:1.5px solid var(--paper-line);
+  background:var(--card);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;box-shadow:var(--shadow);transition:.2s;font-size:19px;
+}
+.icon-btn:hover{transform:translateY(-2px);}
+
+/* ===== Home ===== */
+.hero{text-align:center;margin:14px 0 26px;}
+.hero-logo{
+  width:clamp(120px,20vw,180px);height:clamp(120px,20vw,180px);border-radius:50%;
+  margin:0 auto 20px;border:4px dashed var(--accent);background:var(--accent-soft);
+  display:flex;align-items:center;justify-content:center;font-family:'Cairo',sans-serif;
+  font-weight:900;font-size:clamp(22px,3.6vw,32px);color:var(--accent);
+  transform:rotate(-4deg);box-shadow:var(--shadow);
+}
+.hero .eyebrow{
+  display:inline-block;background:var(--accent-soft);color:var(--accent);
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:12.5px;padding:6px 16px;
+  border-radius:99px;margin-bottom:10px;
+}
+.hero h1{font-size:clamp(22px,4vw,30px);margin:6px 0 12px;}
+.hero p{color:var(--ink-soft);font-size:14.5px;line-height:1.9;max-width:620px;margin:0 auto;}
+
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0;}
+.info-card{
+  background:var(--card);border-radius:14px;padding:18px 12px;text-align:center;
+  box-shadow:var(--shadow);border-inline-end:4px solid var(--accent);
+}
+.info-card .ic{font-size:24px;margin-bottom:6px;}
+.info-card .iv{font-family:'Cairo',sans-serif;font-weight:900;font-size:19px;}
+.info-card .il{font-size:12px;color:var(--ink-soft);margin-top:2px;}
+
+.note-box{
+  background:var(--blue-soft);border-radius:14px;padding:16px 18px;margin:0 0 26px;
+  color:var(--ink);font-size:13.5px;line-height:1.9;border-inline-end:4px solid var(--blue);
+}
+.note-box b{color:var(--blue);}
+
+.btn{
+  display:block;width:100%;text-align:center;background:var(--accent);color:#fff;
+  border:none;border-radius:14px;padding:16px;font-family:'Cairo',sans-serif;
+  font-weight:800;font-size:16px;cursor:pointer;box-shadow:var(--shadow);transition:.2s;
+}
+.btn:hover{filter:brightness(1.08);transform:translateY(-2px);}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent);box-shadow:none;}
+.btn.small{width:auto;padding:12px 22px;font-size:14px;}
+
+/* ===== Quiz ===== */
+.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap;}
+.quiz-title{font-family:'Cairo',sans-serif;font-weight:900;font-size:15px;color:var(--ink-soft);margin-bottom:8px;}
+.progress-wrap{display:flex;align-items:center;gap:10px;min-width:220px;}
+.progress-bar{flex:1;height:8px;border-radius:99px;background:var(--paper-line);overflow:hidden;}
+.progress-fill{height:100%;background:var(--accent);border-radius:99px;transition:width .3s ease;width:0%;}
+.progress-label{font-size:12px;color:var(--ink-soft);white-space:nowrap;font-family:'Cairo',sans-serif;font-weight:800;}
+.timer{
+  display:flex;align-items:center;gap:8px;background:var(--card);border-radius:99px;
+  padding:8px 16px;box-shadow:var(--shadow);font-family:'Cairo',sans-serif;font-weight:900;
+  font-size:18px;color:var(--accent);border:2px solid var(--paper-line);
+}
+.timer.warn{color:var(--bad);border-color:var(--bad);}
+
+.cat-badge{
+  display:inline-block;background:var(--accent-soft);color:var(--accent);
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:12px;padding:5px 14px;
+  border-radius:99px;margin-bottom:14px;
+}
+.cat-badge.scenario{background:var(--blue-soft);color:var(--blue);}
+
+.q-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 22px;border-inline-end:6px solid var(--accent);}
+.q-num{font-size:12.5px;color:var(--ink-soft);margin-bottom:10px;font-family:'Cairo',sans-serif;font-weight:700;}
+.q-text{font-size:17.5px;font-weight:700;line-height:2;margin-bottom:22px;}
+
+.opts{display:grid;gap:12px;}
+.opt{
+  background:var(--paper);border:2px solid var(--paper-line);border-radius:14px;
+  padding:15px 18px;cursor:pointer;transition:.15s;font-size:14.5px;line-height:1.8;
+  display:flex;align-items:flex-start;gap:12px;
+}
+.opt:hover{border-color:var(--accent);background:var(--accent-soft);}
+.opt .dot{
+  width:20px;height:20px;border-radius:50%;border:2px solid var(--ink-soft);flex:none;margin-top:2px;
+  transition:.15s;
+}
+.opt.selected{border-color:var(--accent);background:var(--accent-soft);}
+.opt.selected .dot{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 4px var(--card);}
+
+.quiz-foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;flex-wrap:wrap;gap:12px;}
+.quit-link{color:var(--ink-soft);font-size:13px;cursor:pointer;text-decoration:underline;}
+.next-wrap{margin-inline-start:auto;}
+
+/* ===== Results ===== */
+.results{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:34px 24px;text-align:center;border-inline-end:6px solid var(--margin);}
+.score-stamp{
+  width:150px;height:150px;border-radius:50%;margin:0 auto 18px;border:4px dashed var(--gold);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transform:rotate(-4deg);font-family:'Cairo',sans-serif;
+}
+.score-stamp .pct{font-size:36px;font-weight:900;color:var(--accent);}
+.score-stamp .word{font-size:12px;font-weight:800;color:var(--gold);margin-top:2px;}
+.score-stamp.pass{border-color:var(--good);} .score-stamp.pass .pct{color:var(--good);}
+.score-stamp.fail{border-color:var(--bad);} .score-stamp.fail .pct{color:var(--bad);}
+.verdict{font-family:'Cairo',sans-serif;font-weight:900;font-size:19px;margin:4px 0 8px;}
+.verdict.pass{color:var(--good);} .verdict.fail{color:var(--bad);}
+.verdict-sub{font-size:14px;color:var(--ink-soft);line-height:1.9;max-width:520px;margin:0 auto 26px;}
+
+.cat-breakdown{display:grid;gap:10px;text-align:right;margin:0 0 20px;}
+.cat-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--paper);padding:13px 16px;border-radius:12px;border-inline-end:4px solid var(--paper-line);}
+.cat-row.ok{border-inline-end-color:var(--good);}
+.cat-row.mid{border-inline-end-color:var(--gold);}
+.cat-row.no{border-inline-end-color:var(--bad);}
+.cat-row .cname{font-weight:700;font-size:13.5px;}
+.cat-row .cpct{font-family:'Cairo',sans-serif;font-weight:900;font-size:15px;}
+.cat-row.ok .cpct{color:var(--good);}
+.cat-row.mid .cpct{color:var(--gold);}
+.cat-row.no .cpct{color:var(--bad);}
+
+.res-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:8px;}
+.res-actions .btn{width:auto;}
+
+.contact-prompt{
+  margin-top:28px;background:linear-gradient(135deg,var(--accent),var(--good));
+  color:#fff;border-radius:16px;padding:26px 24px;text-align:center;
+}
+.contact-prompt .cp-q{font-family:'Cairo',sans-serif;font-weight:900;font-size:18px;margin:0 0 6px;}
+.contact-prompt .cp-s{font-size:13.5px;opacity:.92;margin:0 0 18px;line-height:1.8;}
+.cp-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.cp-actions .btn{width:auto;background:#fff;color:var(--accent);padding:12px 26px;}
+.cp-actions .btn.ghost2{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);}
+
+/* ===== Floating buttons ===== */
+.wa-float{
+  position:fixed;bottom:22px;left:22px;z-index:50;background:#25D366;color:#fff;
+  width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 22px rgba(37,211,102,.45);cursor:pointer;text-decoration:none;transition:.2s;
+}
+.wa-float:hover{transform:scale(1.08);}
+.wa-float svg{width:28px;height:28px;fill:#fff;}
+.home-float{
+  position:fixed;bottom:22px;right:22px;z-index:50;background:var(--card);color:var(--accent);
+  width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow);cursor:pointer;border:2px solid var(--accent);font-size:24px;transition:.2s;
+}
+.home-float:hover{transform:scale(1.08);background:var(--accent);color:#fff;}
+
+footer{text-align:center;color:var(--ink-soft);font-size:12px;margin-top:44px;line-height:1.8;}
+.hidden{display:none !important;}
+
+@media(max-width:560px){
+  .q-text{font-size:16px;}
+  .q-card{padding:20px 16px;}
+  .info-grid{grid-template-columns:1fr 1fr 1fr;gap:8px;}
+  .info-card{padding:14px 6px;}
+  .info-card .iv{font-size:15px;}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="stamp">ببساطة</div>
+      <div class="brand-text">
+        <div class="name">ببساطة</div>
+        <div class="by">اختبار الجدارات السلوكية (٢) — إعداد مستر محمد سيد ومس نورهان إبراهيم</div>
+      </div>
+    </div>
+    <div class="icon-btn" id="themeBtn" title="الوضع الليلي / النهاري">🌙</div>
+  </header>
+
+  <!-- HOME -->
+  <section id="homeView">
+    <div class="hero">
+      <div class="hero-logo">ببساطة</div>
+      <span class="eyebrow">محاكي اختبارات التنظيم والإدارة — نسخة جديدة</span>
+      <h1>اختبار الجدارات السلوكية للمعلم (٢)</h1>
+      <p>نسخة ثانية بأسئلة ومحاور مختلفة تمامًا، لقياس مدى تمتعك بالسمات والسلوكيات التي تؤهلك لشغل وظيفة معلم مثالي داخل المدرسة.</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card"><div class="ic">📝</div><div class="iv">٥٠</div><div class="il">سؤالًا</div></div>
+      <div class="info-card"><div class="ic">⏱️</div><div class="iv">١٥</div><div class="il">دقيقة</div></div>
+      <div class="info-card"><div class="ic">🎯</div><div class="iv">٥</div><div class="il">اختيارات لكل سؤال</div></div>
+    </div>
+
+    <div class="note-box">
+      <b>ملحوظة هامة:</b> هذا الاختبار تقييم ذاتي وليس اختبارًا بدرجات أو إجابات "صح وخطأ"، فأسئلته تتنوع بين (أوافق / لا أوافق) و(ينطبق عليّ / لا ينطبق) و(أحيانًا / دائمًا) بالإضافة إلى مواقف تربوية عملية. وفي النهاية تحصل على <b>نسبة مئوية</b> توضح مدى تأهلك السلوكي لوظيفة المعلم.
+    </div>
+
+    <button class="btn" id="startBtn">ابدأ الاختبار الآن</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quizView" class="hidden">
+    <div class="quiz-head">
+      <div>
+        <div class="quiz-title" id="quizTitle">اختبار الجدارات السلوكية — النسخة الثانية</div>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-label" id="progressLabel">١ / ٥٠</div>
+        </div>
+      </div>
+      <div class="timer" id="timerBox">⏱️ <span id="timerNum">15:00</span></div>
+    </div>
+
+    <div class="q-card">
+      <span class="cat-badge" id="catBadge"></span>
+      <div class="q-num" id="qNum">السؤال ١ من ٥٠</div>
+      <div class="q-text" id="qText"></div>
+      <div class="opts" id="qOptions"></div>
+    </div>
+
+    <div class="quiz-foot">
+      <span class="quit-link" id="quitLink">إنهاء الاختبار والعودة للرئيسية</span>
+      <div class="next-wrap">
+        <button class="btn small" id="nextBtn" disabled>التالي ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="resultsView" class="hidden">
+    <div class="results">
+      <div class="score-stamp" id="scoreStamp">
+        <div class="pct" id="pctNum">0%</div>
+        <div class="word">النسبة المئوية</div>
+      </div>
+      <div class="verdict" id="verdictText"></div>
+      <p class="verdict-sub" id="verdictSub"></p>
+
+      <div class="cat-breakdown" id="catBreakdown"></div>
+
+      <div class="res-actions">
+        <button class="btn small" id="retryBtn">إعادة الاختبار</button>
+        <button class="btn small ghost" id="homeBtn2">الرئيسية</button>
+      </div>
+
+      <div class="contact-prompt">
+        <p class="cp-q">هل ترغب في تدريب متخصص لاجتياز اختبار الجدارات السلوكية الحقيقي؟</p>
+        <p class="cp-s">تواصل معنا عبر واتساب مع مستر محمد سيد ومس نورهان إبراهيم للحصول على استشارة ومتابعة كاملة.</p>
+        <div class="cp-actions">
+          <a class="btn small" id="cpWhats" target="_blank">تواصل عبر واتساب</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>© صفحة ببساطة — إعداد مستر محمد سيد ومس نورهان إبراهيم. هذا الاختبار محاكاة تدريبية ولا يمثل نتيجة رسمية.</footer>
+</div>
+
+<a class="wa-float" id="waFloat" target="_blank" title="تواصل عبر واتساب">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.44.79 3.06 1.2 4.72 1.2h.02c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.87 9.87 0 0 0 12.04 2zm0 1.67c2.19 0 4.25.85 5.8 2.4a8.17 8.17 0 0 1 2.4 5.81c0 4.52-3.68 8.2-8.2 8.2-1.43 0-2.83-.37-4.06-1.08l-.29-.17-3.11.82.83-3.03-.19-.31a8.14 8.14 0 0 1-1.25-4.34c0-4.52 3.68-8.2 8.07-8.2zm-4.5 4.16c-.16 0-.42.06-.64.31-.22.25-.85.83-.85 2.02s.87 2.35.99 2.51c.12.16 1.68 2.71 4.16 3.69 2.06.82 2.48.66 2.93.62.45-.04 1.45-.59 1.66-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.45-.28-.24-.12-1.45-.72-1.68-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.77.96-.14.16-.28.18-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.25-.02-.38.11-.5.11-.11.24-.28.36-.42.12-.14.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.35-.76-1.85-.2-.48-.4-.42-.55-.42h-.47z"></path></svg>
+</a>
+<div class="home-float hidden" id="homeFloat" title="العودة للرئيسية">🏠</div>
+
+<script>
+const WA_NUMBER = "201505191893";
+const waLink = (msg) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+document.getElementById('waFloat').href = waLink("مرحبًا، أريد الاستفسار عن اختبار الجدارات السلوكية للمعلمين وصفحة ببساطة.");
+document.getElementById('homeFloat').addEventListener('click', ()=> goHome());
+
+/* ===== Theme ===== */
+const themeBtn = document.getElementById('themeBtn');
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+}
+setTheme('light');
+themeBtn.addEventListener('click', ()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  setTheme(cur === 'dark' ? 'light' : 'dark');
+});
+
+/* ===== Data ===== */
+const CATEGORIES = [
+  {id:1, name:"الانضباط الذاتي وإدارة الوقت", type:"agree"},
+  {id:2, name:"بناء علاقات إيجابية مع الطلاب", type:"applies"},
+  {id:3, name:"مراعاة الفروق الفردية والدمج", type:"freq"},
+  {id:4, name:"اتخاذ القرار تحت الضغط", type:"scenario"},
+  {id:5, name:"الأمانة والنزاهة المهنية", type:"agree"},
+  {id:6, name:"القيادة والمبادرة", type:"applies"},
+  {id:7, name:"التطوير المهني الرقمي", type:"freq"},
+  {id:8, name:"الصبر وضبط النفس", type:"agree"},
+  {id:9, name:"الانتماء المؤسسي والولاء للمدرسة", type:"freq"},
+  {id:10, name:"التفاوض وحل النزاعات", type:"scenario"},
+];
+
+const AGREE_SCALE = [
+  {t:"أوافق بشدة", w:4},
+  {t:"أوافق", w:3},
+  {t:"محايد / غير متأكد", w:2},
+  {t:"لا أوافق", w:1},
+  {t:"لا أوافق بشدة", w:0},
+];
+const APPLIES_SCALE = [
+  {t:"ينطبق عليّ تمامًا", w:4},
+  {t:"ينطبق عليّ غالبًا", w:3},
+  {t:"ينطبق عليّ أحيانًا", w:2},
+  {t:"نادرًا ما ينطبق عليّ", w:1},
+  {t:"لا ينطبق عليّ إطلاقًا", w:0},
+];
+const FREQ_SCALE = [
+  {t:"دائمًا", w:4},
+  {t:"غالبًا", w:3},
+  {t:"أحيانًا", w:2},
+  {t:"نادرًا", w:1},
+  {t:"أبدًا", w:0},
+];
+
+const QUESTIONS = [
+{cat:1,type:"scale",scale:"agree",text:"أضع خطة أسبوعية واضحة لتحضير دروسي وتصحيح كراسات طلابي، بحيث لا أتأخر في تسليم الأعمال المطلوبة مني في مواعيدها."},
+{cat:1,type:"scale",scale:"agree",text:"ألتزم بالجدول الزمني المحدد لكل جزء من أجزاء الحصة (تمهيد، شرح، تطبيق، تقويم) دون أن أستغرق وقتًا زائدًا في جزء على حساب آخر."},
+{cat:1,type:"scale",scale:"agree",text:"أنظم أدواتي ووسائلي التعليمية قبل بداية الحصة بوقت كافٍ، تجنبًا لإهدار وقت التعلم في البحث عنها أثناء الشرح."},
+{cat:1,type:"scale",scale:"agree",text:"أحدد أولويات مهامي اليومية داخل المدرسة بحيث أنجز الأهم منها أولًا، دون أن أنشغل بأمور ثانوية على حساب الواجبات الأساسية."},
+{cat:1,type:"scale",scale:"agree",text:"أضبط وقتي الشخصي بما يسمح لي بتحضير دروسي جيدًا دون أن يؤثر ذلك على التزاماتي الأخرى داخل المدرسة أو خارجها."},
+
+{cat:2,type:"scale",scale:"applies",text:"أعرف أسماء طلابي واهتماماتهم الشخصية جيدًا، وأستخدم ذلك لبناء علاقة إيجابية تشجعهم على التفاعل معي داخل الفصل."},
+{cat:2,type:"scale",scale:"applies",text:"أحرص على مدح السلوك الإيجابي لطلابي وتشجيعهم علنًا، بقدر حرصي على تصحيح أخطائهم بأسلوب هادئ وبنّاء."},
+{cat:2,type:"scale",scale:"applies",text:"أخصص وقتًا للاستماع لطلابي عندما يريدون مشاركتي أمرًا شخصيًا لا يتعلق بالدراسة مباشرة، دون أن أشعرهم بأن وقتي محدود لهم."},
+{cat:2,type:"scale",scale:"applies",text:"أتعامل مع أخطاء طلابي الدراسية كفرصة للتعلم وليس كمناسبة للتوبيخ أو الإحراج أمام زملائهم."},
+{cat:2,type:"scale",scale:"applies",text:"أبني مع طلابي علاقة قائمة على الاحترام المتبادل، بحيث يشعرون بالأمان في التعبير عن آرائهم دون خوف من ردة فعلي."},
+
+{cat:3,type:"scale",scale:"freq",text:"أراعي الفروق الفردية بين طلابي في طريقة الشرح، فأعيد توضيح الفكرة بأكثر من أسلوب لمن يحتاج ذلك منهم."},
+{cat:3,type:"scale",scale:"freq",text:"أتعامل مع الطالب ذي صعوبات التعلم أو الاحتياجات الخاصة بأساليب داعمة تساعده على الاندماج مع باقي زملائه دون تمييز سلبي."},
+{cat:3,type:"scale",scale:"freq",text:"أصمم أنشطة تعليمية متدرجة الصعوبة تناسب مستويات الطلاب المختلفة داخل الفصل الواحد."},
+{cat:3,type:"scale",scale:"freq",text:"أشرك الطلاب الأقل تحصيلًا في أنشطة الفصل بنفس القدر الذي أشرك به الطلاب المتفوقين، دون تهميش أو إهمال."},
+{cat:3,type:"scale",scale:"freq",text:"أتابع تقدم كل طالب بشكل فردي وأقدم له تغذية راجعة تناسب مستواه واحتياجاته الخاصة."},
+
+{cat:4,type:"scenario",text:"دخلت الفصل لبدء الحصة فوجدت أن الطلاب لم يذاكروا الدرس السابق كما طلبت منهم، بينما لديك اختبار قصير كنت قد أعددته لهذا اليوم بناءً على ذلك الدرس. ماذا تفعل؟",
+ options:[
+  {t:"أعطي الطلاب وقتًا قصيرًا لمراجعة سريعة للنقاط الأساسية، ثم أطبق الاختبار مع تعديل بسيط في مستوى الأسئلة، وأناقش معهم أسباب عدم المذاكرة لاحقًا.", w:4},
+  {t:"ألغي الاختبار فورًا وأؤجله دون أي محاسبة أو نقاش مع الطلاب حول سبب تقصيرهم.", w:2},
+  {t:"أطبق الاختبار كما هو دون أي مراعاة لحالة الطلاب، ثم أعاقب من يرسب فيه بدرجات إضافية سلبية.", w:1},
+  {t:"أنفعل وأوبخ الطلاب بشدة أمام بعضهم البعض على تقصيرهم في المذاكرة قبل بدء أي إجراء آخر.", w:0},
+  {t:"أطبق الاختبار كما هو مخطط له تمامًا دون أي تعديل، ثم أتجاهل نتائجه لاحقًا دون معالجة السبب.", w:3},
+ ]},
+{cat:4,type:"scenario",text:"أثناء تصحيح كنترول الشهر، لاحظت أن نتائج معظم الطلاب ضعيفة جدًا في سؤال معين رغم شرحك المستفيض له، والوقت المتبقي من الترم قصير. كيف تتعامل مع الموقف؟",
+ options:[
+  {t:"أخصص جزءًا من إحدى الحصص القادمة لإعادة شرح هذه النقطة بأسلوب مختلف، مع تدريبات إضافية، حتى مع ضيق الوقت المتبقي.", w:4},
+  {t:"أتجاهل الأمر تمامًا وأنتقل للدرس التالي لأن المنهج يجب أن يُنهى في موعده مهما كانت النتائج.", w:0},
+  {t:"ألقي باللوم كاملًا على الطلاب لعدم مذاكرتهم جيدًا دون مراجعة أسلوب شرحي لهذه النقطة.", w:1},
+  {t:"أرسل رسالة عامة لأولياء الأمور بضعف مستوى أبنائهم دون اتخاذ أي إجراء علاجي داخل الفصل.", w:2},
+  {t:"أعيد شرح النقطة بنفس الطريقة والأسلوب السابقين دون تغيير، معتمدًا على أن التكرار وحده كافٍ.", w:3},
+ ]},
+{cat:4,type:"scenario",text:"طلب منك مدير المدرسة تنفيذ مهمة إدارية عاجلة في نفس وقت حصتك الدراسية، ولم يكن هناك من يغطي حصتك. كيف تتعامل مع هذا التعارض؟",
+ options:[
+  {t:"أشرح للمدير طبيعة التزامي بالحصة، وأقترح حلًا بديلًا مثل تنفيذ المهمة فور انتهاء الحصة أو خلال الحصة الفارغة القادمة، بأسلوب مهني محترم.", w:4},
+  {t:"أترك الفصل دون معلم وأذهب لتنفيذ المهمة الإدارية فورًا دون التفكير في تأثير ذلك على الطلاب.", w:0},
+  {t:"أرفض تنفيذ المهمة بشكل قاطع دون تقديم أي بديل أو حل وسط لمديري.", w:1},
+  {t:"أنفذ المهمة الإدارية بسرعة وإهمال حتى أعود للفصل، دون أن أهتم بجودة إنجاز المهمة المطلوبة.", w:2},
+  {t:"أكلف أحد الطلاب بمتابعة الفصل بنفسه أثناء غيابي دون أي ترتيب مسؤول مع إدارة المدرسة.", w:3},
+ ]},
+{cat:4,type:"scenario",text:"خلال حصة تطبيق عملي، تعطلت إحدى الأجهزة التي يعتمد عليها النشاط الرئيسي للحصة بأكملها. لديك خطة بديلة غير مجهزة مسبقًا لمثل هذا الموقف. ماذا تفعل؟",
+ options:[
+  {t:"أرتجل بسرعة بديلًا بسيطًا من نفس فكرة النشاط باستخدام أدوات متاحة في الفصل، وأشرك الطلاب في حل المشكلة كجزء من الأنشطة.", w:4},
+  {t:"أوقف الحصة تمامًا وأطلب من الطلاب الجلوس في هدوء دون أي نشاط بديل حتى نهاية الوقت.", w:0},
+  {t:"أطلب من الطلاب الانتظار حتى إصلاح الجهاز دون أي محاولة لتعويض الوقت الضائع بنشاط آخر.", w:1},
+  {t:"أنهي الحصة مبكرًا وأسمح للطلاب بالخروج قبل الموعد المحدد لانتهاء الحصة.", w:2},
+  {t:"أشرح الدرس نظريًا فقط دون أي تطبيق عملي، متجاهلاً أن الهدف الأساسي من الحصة كان تطبيقيًا.", w:3},
+ ]},
+{cat:4,type:"scenario",text:"لاحظت في اليوم نفسه أن اثنين من زملائك المعلمين غائبان، وطُلب منك تغطية حصتيهما بالإضافة إلى جدولك الأصلي الكامل. كيف تتعامل مع هذا الحمل المفاجئ؟",
+ options:[
+  {t:"أتعاون مع الإدارة بروح إيجابية مع اقتراح توزيع عادل لتغطية الحصص بين عدة معلمين متاحين بدلًا من تحمل العبء بمفردي، حفاظًا على جودة الأداء.", w:4},
+  {t:"أرفض تغطية أي حصة إضافية بشكل قاطع دون محاولة فهم الظرف الطارئ الذي تمر به المدرسة.", w:1},
+  {t:"أوافق على تغطية كل الحصص لكنني أهمل جميعها بنفس القدر بسبب الإرهاق دون إبلاغ الإدارة بصعوبة الموقف.", w:0},
+  {t:"أوافق على الفور دون أي نقاش، لكنني أشعر الطلاب طوال اليوم بانزعاجي الشديد من كثرة الأعباء.", w:2},
+  {t:"أوافق على تغطية حصة واحدة فقط وأترك الحصة الأخرى دون تغطية دون إبلاغ أي مسؤول بذلك.", w:3},
+ ]},
+
+{cat:5,type:"scale",scale:"agree",text:"ألتزم الصدق التام مع إدارة المدرسة وأولياء الأمور فيما يخص مستوى الطلاب الحقيقي، ولا أجمّل الصورة تجنبًا لأي مواجهة."},
+{cat:5,type:"scale",scale:"agree",text:"أرفض قبول أي هدايا أو معاملة تفضيلية من ولي أمر مقابل تحيز في تقييم ابنه أو ابنته دراسيًا."},
+{cat:5,type:"scale",scale:"agree",text:"أعترف بأخطائي المهنية أمام إدارتي أو طلابي إن حدثت، ولا أحاول تبرئة نفسي على حساب الآخرين."},
+{cat:5,type:"scale",scale:"agree",text:"أطبق نفس معايير الانضباط والتقييم على جميع الطلاب دون استثناء أي منهم لأي اعتبار شخصي."},
+{cat:5,type:"scale",scale:"agree",text:"أوثّق درجات الطلاب وأعمالهم بأمانة تامة دون أي تعديل أو تلاعب لصالح طالب معين مهما كانت الأسباب."},
+
+{cat:6,type:"scale",scale:"applies",text:"أبادر بطرح أفكار جديدة لتطوير العمل المدرسي في الاجتماعات، ولا أكتفي بتنفيذ التعليمات فقط دون مشاركة رأيي."},
+{cat:6,type:"scale",scale:"applies",text:"أتحمل مسؤولية قيادة فريق عمل أو لجنة مدرسية عند تكليفي بذلك، وأوزع المهام بعدل بين أعضائه."},
+{cat:6,type:"scale",scale:"applies",text:"أسعى لحل المشكلات التي تواجه المدرسة بروح المبادرة، دون انتظار تدخل الإدارة في كل تفصيلة صغيرة."},
+{cat:6,type:"scale",scale:"applies",text:"أشجع زملائي على تجربة أفكار جديدة في التدريس، وأدعم من يواجه صعوبة في تطبيقها بخبرتي."},
+{cat:6,type:"scale",scale:"applies",text:"أتحمل مسؤولية قراراتي المهنية داخل الفصل، ولا ألقي اللوم على الظروف أو الآخرين عند مواجهة أي تحدٍ."},
+
+{cat:7,type:"scale",scale:"freq",text:"أستخدم التطبيقات والمنصات التعليمية الرقمية المتاحة لتيسير عملية الشرح والتواصل مع طلابي."},
+{cat:7,type:"scale",scale:"freq",text:"أتابع المستجدات التربوية والتقنية في مجال التعليم لأطور من أساليبي داخل الفصل."},
+{cat:7,type:"scale",scale:"freq",text:"أوظف وسائل التواصل الاجتماعي أو المنصات الرسمية بشكل احترافي للتواصل مع أولياء الأمور بخصوص المستوى الدراسي."},
+{cat:7,type:"scale",scale:"freq",text:"أستفيد من التغذية الراجعة الرقمية (نتائج الاختبارات الإلكترونية مثلاً) لتحديد نقاط الضعف لدى طلابي ومعالجتها."},
+{cat:7,type:"scale",scale:"freq",text:"أطور محتوى تعليميًا رقميًا (عروض تقديمية، فيديوهات قصيرة، أوراق عمل تفاعلية) لإثراء حصصي الدراسية."},
+
+{cat:8,type:"scale",scale:"agree",text:"أتحلى بالصبر عند تكرار شرح فكرة معينة لطالب يواجه صعوبة في الفهم، دون أن يظهر عليّ الضيق أو الملل."},
+{cat:8,type:"scale",scale:"agree",text:"أتمالك أعصابي عندما يتصرف أحد الطلاب بطريقة استفزازية أمام الفصل، ولا أرد بانفعال مماثل."},
+{cat:8,type:"scale",scale:"agree",text:"أمنح نفسي لحظة للتفكير قبل اتخاذ أي قرار عقابي تجاه طالب أخطأ، بدلًا من رد الفعل الفوري."},
+{cat:8,type:"scale",scale:"agree",text:"أتقبل تكرار الأخطاء نفسها من بعض الطلاب باعتبارها جزءًا طبيعيًا من عملية التعلم، دون أن يستنزف ذلك صبري تجاههم."},
+{cat:8,type:"scale",scale:"agree",text:"أحافظ على نبرة صوت هادئة ومتزنة أثناء التعامل مع المواقف الصعبة داخل الفصل، حتى في أصعب الظروف."},
+
+{cat:9,type:"scale",scale:"freq",text:"أشعر بالفخر عند تمثيل مدرستي في أي مناسبة أو مسابقة خارجية، وأحرص على تقديم صورة إيجابية عنها."},
+{cat:9,type:"scale",scale:"freq",text:"أدافع عن سمعة مدرستي أمام الآخرين، وأتجنب الحديث السلبي عنها في المحافل العامة."},
+{cat:9,type:"scale",scale:"freq",text:"أشارك في الفعاليات والاحتفالات المدرسية بحماس، ولا أكتفي بحضورها كمجرد التزام وظيفي."},
+{cat:9,type:"scale",scale:"freq",text:"أحرص على الحفاظ على ممتلكات المدرسة ومرافقها وأشجع طلابي على فعل الشيء نفسه."},
+{cat:9,type:"scale",scale:"freq",text:"أشعر بأنني جزء أساسي من منظومة نجاح مدرستي، وأن نجاحها من نجاحي الشخصي."},
+
+{cat:10,type:"scenario",text:"اختلف معك أحد أولياء الأمور بشدة حول الدرجة التي حصل عليها ابنه في أحد الاختبارات، وأصر على أن التقييم غير عادل رغم أنك متأكد من صحته. كيف تدير هذا الحوار؟",
+ options:[
+  {t:"أعرض عليه ورقة إجابة ابنه بالتفصيل، وأوضح معايير التصحيح المتبعة بأسلوب هادئ ومقنع، مع تفهم قلقه على مستوى ابنه.", w:4},
+  {t:"أرفض مناقشة الأمر معه نهائيًا وأخبره أن قراري نهائي ولا مجال للنقاش.", w:1},
+  {t:"أغير الدرجة فورًا إرضاءً له تجنبًا للمشكلة، حتى لو كنت متأكدًا من صحة التصحيح الأصلي.", w:0},
+  {t:"أحيله مباشرة لإدارة المدرسة دون أي محاولة مني لتوضيح الأمر له بنفسي أولًا.", w:2},
+  {t:"أتجادل معه بنفس حدة انفعاله لإثبات أنني على صواب أمام باقي أولياء الأمور الموجودين.", w:3},
+ ]},
+{cat:10,type:"scenario",text:"نشب خلاف بينك وبين أحد زملائك المعلمين حول طريقة تقسيم حصص الحصة الاحتياطية بينكما، وبدأ الأمر يؤثر على علاقتكما المهنية. كيف تحل هذا الخلاف؟",
+ options:[
+  {t:"أطلب الجلوس معه على انفراد لمناقشة الأمر بهدوء وإيجاد حل عادل يرضي الطرفين، وإشراك منسق المادة إذا تعذر الاتفاق.", w:4},
+  {t:"أتجنب الحديث معه تمامًا وأترك الأمر يتفاقم دون أي محاولة للحل.", w:1},
+  {t:"أشتكيه لإدارة المدرسة مباشرة دون أي محاولة أولى للحديث معه شخصيًا.", w:2},
+  {t:"أتنازل عن كامل حقي في الحصص الاحتياطية فقط لإنهاء الخلاف بسرعة دون حل حقيقي للمشكلة.", w:3},
+  {t:"أرد بنفس أسلوبه في التصعيد وأتحدث عنه سلبًا أمام باقي الزملاء في غرفة المعلمين.", w:0},
+ ]},
+{cat:10,type:"scenario",text:"أثناء اجتماع لجنة مدرسية، اقترح أحد الزملاء فكرة تختلف تمامًا عن رؤيتك لتنظيم نشاط مدرسي معين، ورأيت أن فكرتك أفضل. كيف تتعامل مع هذا الاختلاف في الرأي؟",
+ options:[
+  {t:"أستمع لفكرته كاملة أولًا، ثم أطرح وجهة نظري بالأدلة والمبررات، وأكون منفتحًا على دمج أفضل ما في الفكرتين.", w:4},
+  {t:"أرفض فكرته مباشرة دون سماعها كاملة، وأصر على تنفيذ فكرتي فقط.", w:1},
+  {t:"أوافق على فكرته فورًا دون مناقشة حقيقية فقط تجنبًا لأي خلاف داخل اللجنة.", w:2},
+  {t:"أنتقد فكرته أمام باقي أعضاء اللجنة بأسلوب ساخر لإثبات ضعفها.", w:0},
+  {t:"ألتزم الصمت تمامًا دون إبداء رأيي في الاجتماع تجنبًا لأي نقاش قد يؤدي إلى خلاف.", w:3},
+ ]},
+{cat:10,type:"scenario",text:"طالبان من فصلين مختلفين اشتركا في مشروع مدرسي مشترك، ثم اختلفا حول من يستحق تقدير المجهود الأكبر، وطلب كل منهما منك أن تحكم لصالحه. كيف تتصرف؟",
+ options:[
+  {t:"أجلس مع الطالبين معًا، وأطلب من كل منهما توضيح مساهمته الفعلية، ثم أقيّم المجهود بموضوعية وأشرح لهما أسس هذا التقييم.", w:4},
+  {t:"أقسم التقدير بالتساوي بينهما تلقائيًا دون أي محاولة لفهم حجم مساهمة كل منهما الحقيقية.", w:2},
+  {t:"أحكم لصالح الطالب الأقرب لي شخصيًا أو الأعلى تحصيلًا دون النظر لحقيقة مجهود كل منهما.", w:0},
+  {t:"أتجنب الحكم في الأمر تمامًا وأترك الطالبين يتشاجران بينهما دون أي تدخل مني.", w:1},
+  {t:"أحكم بسرعة وبشكل عشوائي فقط لإنهاء الخلاف بينهما دون تفكير حقيقي في الأمر.", w:3},
+ ]},
+{cat:10,type:"scenario",text:"خلال نشاط جماعي، رفض أحد الطلاب العمل ضمن مجموعته بسبب خلاف شخصي سابق مع أحد زملائه في نفس المجموعة، وأصر على العمل بمفرده. كيف تدير هذا الموقف؟",
+ options:[
+  {t:"أتحدث مع الطالبين على انفراد لفهم جذور الخلاف، وأحاول تقريب وجهات نظرهما، مع منحهما فرصة للعمل معًا بإشراف مباشر مني في البداية.", w:4},
+  {t:"أجبره على العمل مع مجموعته دون أي محاولة لفهم أو حل الخلاف الشخصي بينهما أولًا.", w:2},
+  {t:"أسمح له بالعمل منفردًا بشكل دائم دون أي محاولة لحل الخلاف أو دمجه مرة أخرى مع زملائه.", w:1},
+  {t:"أوبخه أمام المجموعة لرفضه التعاون دون الاستماع لسبب رفضه الحقيقي.", w:0},
+  {t:"أنقله لمجموعة أخرى فورًا دون أي محاولة لفهم أو معالجة جذر المشكلة بين الطالبين.", w:3},
+ ]},
+];
+
+/* attach ids */
+QUESTIONS.forEach((q,i)=> q.id = i);
+
+function shuffleArray(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function toArabicNum(n){
+  const map = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  return String(n).split('').map(d => map[d] !== undefined ? map[d] : d).join('');
+}
+function catOf(id){ return CATEGORIES.find(c=>c.id===id); }
+
+/* ===== State ===== */
+let state = { idx:0, answers:{}, currentOpts:[], selectedWeight:null };
+const TOTAL_TIME = 15*60;
+let timeLeft = TOTAL_TIME;
+let timerHandle = null;
+
+const homeView = document.getElementById('homeView');
+const quizView = document.getElementById('quizView');
+const resultsView = document.getElementById('resultsView');
+const homeFloat = document.getElementById('homeFloat');
+
+function goHome(){
+  clearInterval(timerHandle);
+  homeView.classList.remove('hidden');
+  quizView.classList.add('hidden');
+  resultsView.classList.add('hidden');
+  homeFloat.classList.add('hidden');
+}
+
+document.getElementById('startBtn').addEventListener('click', startQuiz);
+document.getElementById('quitLink').addEventListener('click', ()=>{
+  if(confirm('هل تريد إنهاء الاختبار والعودة إلى الرئيسية؟ لن يتم احتساب النتيجة.')) goHome();
+});
+document.getElementById('homeBtn2').addEventListener('click', goHome);
+document.getElementById('retryBtn').addEventListener('click', startQuiz);
+
+function startQuiz(){
+  state = { idx:0, answers:{}, currentOpts:[], selectedWeight:null };
+  timeLeft = TOTAL_TIME;
+  homeView.classList.add('hidden');
+  resultsView.classList.add('hidden');
+  quizView.classList.remove('hidden');
+  homeFloat.classList.remove('hidden');
+  clearInterval(timerHandle);
+  timerHandle = setInterval(tickTimer, 1000);
+  updateTimerDisplay();
+  renderQuestion();
+}
+
+function tickTimer(){
+  timeLeft--;
+  updateTimerDisplay();
+  if(timeLeft <= 0){
+    clearInterval(timerHandle);
+    showResults();
+  }
+}
+function updateTimerDisplay(){
+  const m = Math.max(0, Math.floor(timeLeft/60));
+  const s = Math.max(0, timeLeft%60);
+  document.getElementById('timerNum').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  document.getElementById('timerBox').classList.toggle('warn', timeLeft <= 60);
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[state.idx];
+  const total = QUESTIONS.length;
+  const cat = catOf(q.cat);
+
+  document.getElementById('progressFill').style.width = `${(state.idx/total)*100}%`;
+  document.getElementById('progressLabel').textContent = `${toArabicNum(state.idx+1)} / ${toArabicNum(total)}`;
+  document.getElementById('qNum').textContent = `السؤال ${toArabicNum(state.idx+1)} من ${toArabicNum(total)}`;
+  document.getElementById('qText').textContent = q.text;
+
+  const badge = document.getElementById('catBadge');
+  badge.textContent = q.type === 'scenario' ? `⚖️ موقف تربوي — ${cat.name}` : `📌 ${cat.name}`;
+  badge.className = 'cat-badge' + (q.type==='scenario' ? ' scenario' : '');
+
+  let opts;
+  if(q.type === 'scale'){
+    opts = q.scale === 'agree' ? AGREE_SCALE : (q.scale === 'applies' ? APPLIES_SCALE : FREQ_SCALE);
+  } else {
+    opts = shuffleArray(q.options);
+  }
+  state.currentOpts = opts;
+  state.selectedWeight = (q.id in state.answers) ? state.answers[q.id] : null;
+
+  const wrap = document.getElementById('qOptions');
+  wrap.innerHTML = '';
+  opts.forEach((o) => {
+    const div = document.createElement('div');
+    div.className = 'opt' + (state.selectedWeight === o.w ? ' selected' : '');
+    div.innerHTML = `<div class="dot"></div><div>${o.t}</div>`;
+    div.addEventListener('click', () => selectAnswer(o.w));
+    wrap.appendChild(div);
+  });
+
+  document.getElementById('nextBtn').disabled = state.selectedWeight === null;
+  document.getElementById('nextBtn').textContent = (state.idx === total-1) ? 'إنهاء الاختبار ✓' : 'التالي ←';
+}
+
+function selectAnswer(w){
+  const q = QUESTIONS[state.idx];
+  state.answers[q.id] = w;
+  state.selectedWeight = w;
+  document.querySelectorAll('#qOptions .opt').forEach((el, i) => {
+    el.classList.toggle('selected', state.currentOpts[i].w === w);
+  });
+  document.getElementById('nextBtn').disabled = false;
+}
+
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if(state.selectedWeight === null) return;
+  if(state.idx < QUESTIONS.length - 1){
+    state.idx++;
+    renderQuestion();
+  } else {
+    clearInterval(timerHandle);
+    showResults();
+  }
+});
+
+function showResults(){
+  quizView.classList.add('hidden');
+  resultsView.classList.remove('hidden');
+
+  let total = 0;
+  QUESTIONS.forEach(q => { total += (state.answers[q.id] !== undefined ? state.answers[q.id] : 0); });
+  const maxTotal = QUESTIONS.length * 4;
+  const pct = Math.round((total / maxTotal) * 100);
+
+  const pass = pct >= 75;
+  const stamp = document.getElementById('scoreStamp');
+  stamp.className = 'score-stamp ' + (pass ? 'pass' : 'fail');
+  document.getElementById('pctNum').textContent = `${toArabicNum(pct)}%`;
+
+  const verdictEl = document.getElementById('verdictText');
+  const subEl = document.getElementById('verdictSub');
+  verdictEl.className = 'verdict ' + (pass ? 'pass' : 'fail');
+
+  if(pct >= 85){
+    verdictEl.textContent = '🌟 معلم مثالي ومؤهل تمامًا للوظيفة';
+    subEl.textContent = 'نتيجتك تعكس تمتعك بمعظم الجدارات السلوكية المطلوبة لمعلم مثالي، استمر في هذا المستوى من الوعي المهني والتربوي.';
+  } else if(pct >= 75){
+    verdictEl.textContent = '✅ معلم مؤهل للوظيفة';
+    subEl.textContent = 'مستوى جيد من الجدارات السلوكية يؤهلك لشغل وظيفة معلم، مع إمكانية تطوير بعض الجوانب لتصل إلى مستوى مثالي.';
+  } else if(pct >= 50){
+    verdictEl.textContent = '⚠️ بحاجة إلى تطوير قبل التأهل الكامل';
+    subEl.textContent = 'لديك استعداد متوسط لوظيفة المعلم، وتحتاج إلى تدريب إضافي على بعض الجدارات السلوكية قبل خوض الاختبار الحقيقي بثقة.';
+  } else {
+    verdictEl.textContent = '❌ غير مؤهل حاليًا للوظيفة';
+    subEl.textContent = 'تشير نتيجتك إلى الحاجة لمراجعة شاملة للجدارات السلوكية المطلوبة لوظيفة المعلم قبل التقديم للاختبار الرسمي.';
+  }
+
+  const catWrap = document.getElementById('catBreakdown');
+  catWrap.innerHTML = '';
+  CATEGORIES.forEach(cat => {
+    const qs = QUESTIONS.filter(q => q.cat === cat.id);
+    let sum = 0;
+    qs.forEach(q => { sum += (state.answers[q.id] !== undefined ? state.answers[q.id] : 0); });
+    const maxCat = qs.length * 4;
+    const cpct = Math.round((sum / maxCat) * 100);
+    const cls = cpct >= 75 ? 'ok' : (cpct >= 50 ? 'mid' : 'no');
+    const row = document.createElement('div');
+    row.className = 'cat-row ' + cls;
+    row.innerHTML = `<span class="cname">${cat.name}</span><span class="cpct">${toArabicNum(cpct)}%</span>`;
+    catWrap.appendChild(row);
+  });
+
+  document.getElementById('cpWhats').href = waLink(
+    `مرحبًا، اجتزت اختبار الجدارات السلوكية على صفحة ببساطة وحصلت على نسبة ${pct}%، وأرغب في الاستفسار عن برنامج تدريبي لاجتياز اختبار التنظيم والإدارة.`
+  );
+}
+</script>
+</body>
+</html>
